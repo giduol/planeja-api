@@ -15,6 +15,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/cartoes")
+@CrossOrigin("http://localhost:4200")
 @Tag(name = "Cartoes", description = "Gerenciamento de cartoes")
 public class CartaoController {
 
