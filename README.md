@@ -54,11 +54,16 @@ Exemplo de corpo para criar ou atualizar:
 
 Bandeiras aceitas: `VISA`, `MASTERCARD`, `AMERICAN_EXPRESS`, `DINERS` e `ELO`.
 
+### CORS
+
+O navegador só pode chamar a API a partir de `http://localhost:4200`, o endereço local do `planeja-app`. Para liberar outro, altere o `@CrossOrigin` em `CartaoController`.
+
 ### Validações
 
 | Situação | Resposta |
 |---|---|
 | Nome ou bandeira não informados | 422, com a lista `camposInvalidos` |
+| Nome com mais de 30 caracteres | 422, com a lista `camposInvalidos` |
 | Já existe um cartão com o mesmo nome | 422, com a lista `camposInvalidos` |
 | Bandeira fora da lista | 400 |
 | Cartão não encontrado | 404 |
@@ -82,7 +87,14 @@ Com o banco iniciado e as variáveis configuradas:
 .\mvnw.cmd test
 ```
 
-Hoje há um teste, que confere se a aplicação inicia e conecta ao banco.
+- `CartaoControllerTest`: validação dos campos e CORS. Não usa banco.
+- `PlanejaApiApplicationTests`: confere se a aplicação inicia e conecta ao banco.
+
+Para rodar só os testes que não precisam de banco:
+
+```powershell
+.\mvnw.cmd test "-Dtest=CartaoControllerTest"
+```
 
 ## Estrutura
 
@@ -97,6 +109,4 @@ As regras de negócio ficam em `CartaoValidator`, e o `GlobalExceptionHandler` t
 
 ## Limitações conhecidas
 
-- A API ainda não libera CORS, então o navegador bloqueia as chamadas do `planeja-app` quando ele roda em outro endereço, como `http://localhost:4200`.
-- O nome aceita até 30 caracteres no banco, mas esse limite não é validado: um nome maior retorna erro 500.
 - Não há endpoint para excluir cartões.
